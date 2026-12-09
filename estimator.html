@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Estimator · Zohaib Imtiaz</title>
+<meta name="description" content="Estimate the cost and timeline of your Android app in seconds.">
+<meta property="og:title" content="Project Estimator · Zohaib Imtiaz">
+<meta property="og:description" content="Estimate the cost and timeline of your Android app in seconds.">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body data-page="estimator">
+<main>
+<section class="page-hero"><div class="wrap">
+  <div class="crumbs reveal"><a href="index.html">Home</a>/<span>Estimator</span></div>
+  <div class="eyebrow reveal">Project estimator</div>
+  <h1 class="split">What will your <span class="grad">app cost?</span></h1>
+  <p class="reveal">Answer a few questions to get an instant ballpark for budget and timeline, then send it to me in one click.</p>
+</div></section>
+<section style="padding-top:10px"><div class="wrap egrid">
+  <form id="est" onsubmit="return false">
+    <div class="card est-sec reveal"><h3><b>1</b>What are you building?</h3><p>Pick the closest match.</p><div class="opts" id="eType"></div></div>
+    <div class="card est-sec reveal"><h3><b>2</b>How many screens?</h3><p>Roughly how many distinct screens the app will have.</p><div style="display:flex;align-items:center;gap:18px"><input class="range" type="range" id="eScreens" min="3" max="40" value="8" aria-label="Number of screens"><b id="eScreensV" style="font:700 28px Space Grotesk;min-width:50px">8</b></div></div>
+    <div class="card est-sec reveal"><h3><b>3</b>Which features?</h3><p>Select everything you need.</p><div class="opts" id="eFeat"></div></div>
+    <div class="card est-sec reveal"><h3><b>4</b>Design</h3><p>Do you already have UI designs?</p><div class="opts" id="eDesign"></div></div>
+    <div class="card est-sec reveal"><h3><b>5</b>Delivery speed</h3><p>Need it sooner?</p><div class="opts" id="eSpeed"></div></div>
+  </form>
+  <aside class="sticky">
+    <div class="card pad reveal right" style="background:linear-gradient(160deg,rgba(61,220,132,.12),rgba(139,92,246,.08))">
+      <div class="eyebrow">Your estimate</div>
+      <div class="price-out grad" id="ePrice">$0</div>
+      <div style="color:var(--muted);margin:6px 0 18px;font:500 15px 'JetBrains Mono'" id="eHi"></div>
+      <div class="bar" style="margin-bottom:22px"><i id="eMeter" style="width:0"></i></div>
+      <div style="display:flex;justify-content:space-between;padding:14px 0;border-block:1px solid var(--line);margin-bottom:18px"><span style="color:var(--muted)">⏱ Timeline</span><b id="eWeeks">–</b></div>
+      <ul class="ticks" id="eSum" style="margin-bottom:24px;font-size:14px"></ul>
+      <button class="btn btn-p" style="width:100%;margin-bottom:10px" id="eSend">Send this estimate <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <div style="display:flex;gap:10px"><button class="btn btn-g btn-sm" style="flex:1" id="eCopy">Copy</button><button class="btn btn-g btn-sm" style="flex:1" id="eReset">Reset</button></div>
+      <p style="font-size:12px;color:var(--dim);margin-top:16px">This is a ballpark, not a quote. Final pricing depends on the detailed scope.</p>
+    </div>
+  </aside>
+</div></section>
+
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
