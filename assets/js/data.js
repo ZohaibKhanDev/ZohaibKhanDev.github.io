@@ -13,9 +13,9 @@ window.SITE = {
   timezone: "Asia/Karachi",
   cv: "assets/Zohaib-Imtiaz-Android-Developer-CV.pdf",
   avatar: "https://github.com/ZohaibKhanDev.png?size=600",
-  // Contact form delivery (FormSubmit, free, no signup). The first message
-  // triggers a one-time activation email to the address above.
-  formEndpoint: "https://formsubmit.co/ajax/mzkhan9610@gmail.com",
+  // Contact form delivery (FormSubmit, free, no signup). The form must be
+  // activated once via the link FormSubmit emails to the address above.
+  formEndpoint: "https://formsubmit.co/mzkhan9610@gmail.com",
   summary: "Android Developer with 3+ years of experience building, monetising and shipping production Kotlin apps to Google Play."
 };
 

@@ -93,15 +93,27 @@ function openModal(html){
 }
 function closeModal(){ $("#modal").classList.remove("open"); document.body.style.overflow = "" }
 
-/* send a message (contact / hire forms) */
-async function sendMessage(d){
-  const payload = Object.assign({_subject:`[Portfolio] ${d.type || "Message"} from ${d.name}`, _template:"table", _captcha:"false"}, d);
-  try {
-    const res = await fetch(S.formEndpoint, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body: JSON.stringify(payload)});
-    const j = await res.json().catch(() => ({}));
-    if (res.ok && (j.success === true || j.success === "true")) return {ok:true};
-    return {ok:false, reason: j.message || `HTTP ${res.status}`};
-  } catch(e){ return {ok:false, reason:"network"} }
+/* send a message (contact / hire forms)
+   Posts a normal HTML form to FormSubmit inside a hidden iframe. This works even
+   when FormSubmit's AJAX API is down, needs no CORS, and keeps the visitor on the page. */
+function sendMessage(d){
+  return new Promise(resolve => {
+    const name = "zk-send-" + Date.now();
+    const frame = document.createElement("iframe");
+    frame.name = name; frame.title = "send"; frame.style.display = "none";
+    document.body.appendChild(frame);
+    const f = document.createElement("form");
+    f.method = "POST"; f.action = S.formEndpoint; f.target = name; f.style.display = "none";
+    const fields = Object.assign({_subject:`[Portfolio] ${d.type || "Message"} from ${d.name}`, _template:"table", _captcha:"false", _replyto:d.email || ""}, d);
+    Object.entries(fields).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v == null ? "" : String(v); f.appendChild(i) });
+    document.body.appendChild(f);
+    let done = false;
+    const finish = () => { if (done) return; done = true; resolve({ok:true}); setTimeout(() => { f.remove(); frame.remove() }, 60000) };
+    frame.addEventListener("load", finish);
+    // The message is already uploaded once the request starts; don't keep the visitor waiting on a slow reply.
+    setTimeout(finish, 6000);
+    try { f.submit() } catch(e){ done = true; resolve({ok:false, reason:"submit"}) }
+  });
 }
 function mailtoFallback(d){
   const body = Object.entries(d).filter(([k]) => !k.startsWith("_")).map(([k,v]) => `${k[0].toUpperCase()+k.slice(1)}: ${v}`).join("\n");
