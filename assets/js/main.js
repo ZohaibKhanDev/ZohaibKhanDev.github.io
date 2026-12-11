@@ -104,7 +104,28 @@ function sendMessage(d){
     document.body.appendChild(frame);
     const f = document.createElement("form");
     f.method = "POST"; f.action = S.formEndpoint; f.target = name; f.style.display = "none";
-    const fields = Object.assign({_subject:`[Portfolio] ${d.type || "Message"} from ${d.name}`, _template:"table", _captcha:"false", _replyto:d.email || ""}, d);
+    const first = String(d.name || "").trim().split(/\s+/)[0] || "there";
+    const topic = ({"Freelance project":"your project", "Job opportunity":"the role", "Fix / improve my app":"improving your app"})[d.type] || "your message";
+    const autoreply = `Hi ${first},
+
+Thank you for getting in touch about ${topic}. I've received your message and will reply personally within 24 hours (usually much sooner).
+
+While you wait, you're welcome to look through my work and case studies:
+Portfolio: ${S.url}
+GitHub: ${S.github}
+LinkedIn: ${S.linkedin}
+
+If it's urgent, just reply to this email.
+
+Best regards,
+${S.name}
+Android Developer · Kotlin · Jetpack Compose · KMP
+${S.email}`;
+    const fields = Object.assign({
+      _subject: `New enquiry: ${d.type || "Message"} from ${d.name}${d.company ? " (" + d.company + ")" : ""}`,
+      _template: "table", _captcha: "false", _replyto: d.email || "",
+      _autoresponse: autoreply
+    }, d);
     Object.entries(fields).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v == null ? "" : String(v); f.appendChild(i) });
     document.body.appendChild(f);
     let done = false;

@@ -6,6 +6,7 @@ window.SITE = {
   short: "Zohaib",
   role: "Android Developer",
   email: "mzkhan9610@gmail.com",
+  url: "https://zohaibkhandev.github.io",
   github: "https://github.com/ZohaibKhanDev",
   githubUser: "ZohaibKhanDev",
   linkedin: "https://linkedin.com/in/muhammad-zohaib-imtiaz-dev",
@@ -15,7 +16,7 @@ window.SITE = {
   avatar: "https://github.com/ZohaibKhanDev.png?size=600",
   // Contact form delivery (FormSubmit, free, no signup). The form must be
   // activated once via the link FormSubmit emails to the address above.
-  formEndpoint: "https://formsubmit.co/mzkhan9610@gmail.com",
+  formEndpoint: "https://formsubmit.co/4e2c228e31ac98131a4987dd6dad6ef4",
   summary: "Android Developer with 3+ years of experience building, monetising and shipping production Kotlin apps to Google Play."
 };
 
